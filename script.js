@@ -73,6 +73,7 @@ const openButton = document.getElementById("open-btn");
 const lastDrop = document.getElementById("last-drop");
 const boxCountDisplay = document.getElementById("box-count");
 const totalGoldDisplay = document.getElementById("total-gold");
+const inventoryList = document.getElementById("inventory-list");
 
 // Function that decides drop rarity and item
 function getRandomItem() {
@@ -125,4 +126,35 @@ function openLootbox() {
 
   // Replace content inside lastDrop with new img, title and info
   lastDrop.replaceChildren(img, title, info);
+
+  // Show a list of users inventory
+  renderInventory();
 }
+
+// Function for making a inventory list
+function renderInventory() {
+  inventoryList.replaceChildren();
+  for (const item of inventory) {
+    // For of loop for the new array made up of items dropped from lootboxes
+
+    // Creating a card with item-card and items rarity as classes
+    const card = document.createElement("div");
+    card.classList.add("item-card");
+    card.classList.add(item.rarity.toLowerCase());
+
+    // Creating a img, h4 and p element
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.name;
+    const title = document.createElement("h4");
+    title.textContent = item.name;
+    const info = document.createElement("p");
+    info.textContent = `${item.rarity} - ${item.value} gold`;
+
+    card.append(img, title, info);
+    inventoryList.append(card);
+  }
+}
+
+// Runs openLootbox when Open Lootbox button is clicked
+openButton.addEventListener("click", openLootbox);
