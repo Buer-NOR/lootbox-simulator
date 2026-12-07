@@ -63,21 +63,23 @@ const lootPool = [
   },
 ];
 
-// Users inventory and how many chests opened + total inventory gold value
+// Users inventory and how many boxes opened + total inventory gold value
 let inventory = [];
-let chestCount = 0;
+let boxCount = 0;
 let totalGold = 0;
 
 // Referencing id's in index document
 const openButton = document.getElementById("open-btn");
 const lastDrop = document.getElementById("last-drop");
-const chestCountElement = document.getElementById("chest-count");
-const totalGoldElement = document.getElementById("total-gold");
+const boxCountDisplay = document.getElementById("box-count");
+const totalGoldDisplay = document.getElementById("total-gold");
 
 // Function that decides drop rarity and item
 function getRandomItem() {
   const roll = Math.random();
+
   let chosenRarity;
+  //   If/else to check if random roll is below 0.65 or below 0.9, if not it is a legendary drop
   if (roll < 0.65) {
     chosenRarity = "Common";
   } else if (roll < 0.9) {
@@ -87,14 +89,40 @@ function getRandomItem() {
   }
 
   const matchingItems = [];
-
+  // For of loop to make an array of all item with chosenRarity
   for (const item of lootPool) {
     if (item.rarity === chosenRarity) {
       matchingItems.push(item);
     }
   }
 
+  // Choosing a random item from the new matchingItems array
   const randomIndex = Math.floor(Math.random() * matchingItems.length);
-
   return matchingItems[randomIndex];
+}
+
+// Function for opening a lootbox
+function openLootbox() {
+  const droppedItem = getRandomItem(); // Gets a random item from the getRandomItem function
+  inventory.push(droppedItem); // Pushes the item to users inventory
+  boxCount++; // Adds 1 to number of boxes opened
+  totalGold += droppedItem.value; // Adds the value of the item to total gold
+  boxCountDisplay.textContent = boxCount;
+  totalGoldDisplay.textContent = totalGold;
+
+  //creating a image element
+  const img = document.createElement("img");
+  img.src = droppedItem.image;
+  img.alt = droppedItem.name;
+
+  //creating a h3 element
+  const title = document.createElement("h3");
+  title.textContent = droppedItem.name;
+
+  //Creating a p (info) element
+  const info = document.createElement("p");
+  info.textContent = `${droppedItem.rarity} - ${droppedItem.value} gold`;
+
+  // Replace content inside lastDrop with new img, title and info
+  lastDrop.replaceChildren(img, title, info);
 }
