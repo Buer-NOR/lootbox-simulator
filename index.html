@@ -7,5 +7,29 @@
     <link rel="stylesheet" href="style.css" />
     <title>Lootbox Simulator</title>
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h1>Lootbox Simulator</h1>
+    </header>
+    <main>
+      <section>
+        <button id="open-btn">Open Lootbox</button>
+        <div id="last-drop"></div>
+        <div class="stats">
+          <p>Chests opened: <span id="chest-count">0</span></p>
+          <p>Total gold: <span id="total-gold">0</span></p>
+        </div>
+      </section>
+      <section>
+        <button class="btn" id="filter-all">All</button>
+        <button class="btn" id="filter-common">Common</button>
+        <button class="btn" id="filter-rare">Rare</button>
+        <button class="btn" id="filter-legendary">Legendary</button>
+        <button class="secondary-btn" id="delete-inventory">
+          Delete inventory
+        </button>
+        <div id="inventory-list"></div>
+      </section>
+    </main>
+  </body>
 </html>
