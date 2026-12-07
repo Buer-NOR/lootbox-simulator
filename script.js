@@ -1,3 +1,5 @@
+// All items available in the lootbox
+
 const lootPool = [
   {
     name: "Grenade",
@@ -61,6 +63,38 @@ const lootPool = [
   },
 ];
 
+// Users inventory and how many chests opened + total inventory gold value
 let inventory = [];
 let chestCount = 0;
 let totalGold = 0;
+
+// Referencing id's in index document
+const openButton = document.getElementById("open-btn");
+const lastDrop = document.getElementById("last-drop");
+const chestCountElement = document.getElementById("chest-count");
+const totalGoldElement = document.getElementById("total-gold");
+
+// Function that decides drop rarity and item
+function getRandomItem() {
+  const roll = Math.random();
+  let chosenRarity;
+  if (roll < 0.65) {
+    chosenRarity = "Common";
+  } else if (roll < 0.9) {
+    chosenRarity = "Rare";
+  } else {
+    chosenRarity = "Legendary";
+  }
+
+  const matchingItems = [];
+
+  for (const item of lootPool) {
+    if (item.rarity === chosenRarity) {
+      matchingItems.push(item);
+    }
+  }
+
+  const randomIndex = Math.floor(Math.random() * matchingItems.length);
+
+  return matchingItems[randomIndex];
+}
