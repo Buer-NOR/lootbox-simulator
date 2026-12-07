@@ -74,6 +74,11 @@ const lastDrop = document.getElementById("last-drop");
 const boxCountDisplay = document.getElementById("box-count");
 const totalGoldDisplay = document.getElementById("total-gold");
 const inventoryList = document.getElementById("inventory-list");
+const filterAllBtn = document.getElementById("filter-all");
+const filterCommonBtn = document.getElementById("filter-common");
+const filterRareBtn = document.getElementById("filter-rare");
+const filterLegendaryBtn = document.getElementById("filter-legendary");
+const deleteInventoryBtn = document.getElementById("delete-inventory");
 
 // Function that decides drop rarity and item
 function getRandomItem() {
