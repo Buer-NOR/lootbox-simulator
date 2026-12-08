@@ -131,6 +131,10 @@ function openLootbox() {
   // Replace content inside lastDrop with new img, title and info
   lastDrop.replaceChildren(img, title, info);
 
+  // Add rarity class
+  lastDrop.classList.remove("common", "rare", "legendary"); // starts with removing any old rarity classes
+  lastDrop.classList.add(droppedItem.rarity.toLowerCase());
+
   // Show a list of users inventory
   renderInventory();
 }

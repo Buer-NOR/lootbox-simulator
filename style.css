@@ -130,15 +130,18 @@ button {
   background-color: var(--btn-delete-hover);
 }
 
-.common {
+.common,
+#last-drop.common {
   border-color: var(--rarity-common);
 }
 
-.rare {
+.rare,
+#last-drop.rare {
   border-color: var(--rarity-rare);
 }
 
-.legendary {
+.legendary,
+#last-drop.legendary {
   border-color: var(--rarity-legendary);
   box-shadow: 0 0 12px rgba(245, 158, 11, 1);
 }
