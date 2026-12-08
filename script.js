@@ -79,7 +79,6 @@ const filterCommonBtn = document.getElementById("filter-common");
 const filterRareBtn = document.getElementById("filter-rare");
 const filterLegendaryBtn = document.getElementById("filter-legendary");
 const deleteInventoryBtn = document.getElementById("delete-inventory");
-
 // Function that decides drop rarity and item
 function getRandomItem() {
   const roll = Math.random();
@@ -137,9 +136,24 @@ function openLootbox() {
 }
 
 // Function for making a inventory list
-function renderInventory() {
+function renderInventory(filterRarity = "All") {
   inventoryList.replaceChildren();
-  for (const item of inventory) {
+
+  // Array of items to show when using filter buttons
+  let itemToShow = [];
+
+  // Filter
+  if (filterRarity === "All") {
+    itemToShow = inventory;
+  } else {
+    for (const item of inventory) {
+      if (item.rarity === filterRarity) {
+        itemToShow.push(item);
+      }
+    }
+  }
+
+  for (const item of itemToShow) {
     // For of loop for the new array made up of items dropped from lootboxes
 
     // Creating a card with item-card and items rarity as classes
@@ -161,5 +175,24 @@ function renderInventory() {
   }
 }
 
+// Function to delete users inventory
+function deleteInventory() {
+  inventory = [];
+  totalGold = 0;
+  totalGoldDisplay.textContent = totalGold;
+  renderInventory();
+}
+
 // Runs openLootbox when Open Lootbox button is clicked
 openButton.addEventListener("click", openLootbox);
+
+// Delete inventory button
+deleteInventoryBtn.addEventListener("click", deleteInventory);
+
+// Listener for filter buttons
+filterAllBtn.addEventListener("click", () => renderInventory("All"));
+filterCommonBtn.addEventListener("click", () => renderInventory("Common"));
+filterRareBtn.addEventListener("click", () => renderInventory("Rare"));
+filterLegendaryBtn.addEventListener("click", () =>
+  renderInventory("Legendary"),
+);
